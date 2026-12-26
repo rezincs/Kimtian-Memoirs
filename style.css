@@ -1,0 +1,75 @@
+:root { color-scheme: light; --pink: #e8488a; --blush: #ffd9e8; --paper: #fff; --ink: #5a1836; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 10px; font: 13px/1.6 Verdana, sans-serif; color: var(--ink);
+  background: var(--blush) radial-gradient(#fff 20%, transparent 21%) 0 0 / 22px 22px; }
+#wrap { max-width: 900px; margin: 0 auto; background: var(--paper); border: 4px double var(--pink); padding: 10px; }
+header { text-align: center; }
+h1 { font: clamp(32px, 8vw, 60px)/1.3 Shrikhand, cursive; color: var(--pink); margin: 8px 0; text-shadow: 3px 3px 0 var(--blush); }
+marquee, nav { background: var(--blush); border: 1px solid var(--pink); padding: 4px; }
+nav { text-align: center; margin: 8px 0; font-weight: bold; }
+a { color: var(--pink); margin: 0 8px; }
+.layout { display: grid; grid-template-columns: 220px 1fr; gap: 10px; align-items: start; }
+.layout > * { min-width: 0; }
+.box { border: 1px solid var(--pink); border-radius: 10px 10px 0 0; margin-bottom: 10px; overflow: hidden; }
+.box h2 { margin: 0; padding: 4px 8px; background: var(--pink); color: #fff; font-size: 13px; }
+.box > p, .stats { padding: 0 10px; }
+.stats b { font: 30px Shrikhand, cursive; color: var(--pink); display: block; }
+.write { margin: 0 10px 10px; }
+.letter { white-space: pre-wrap; overflow-wrap: anywhere; }
+button { font: bold 11px Verdana, sans-serif; background: #fff; color: var(--pink); border: 1px solid var(--pink); padding: 6px 10px; cursor: pointer; }
+button:hover, button:focus-visible { background: var(--pink); color: #fff; }
+#add { display: block; width: 100%; margin-top: 16px; padding: 12px; }
+.chapter h2 { font: 26px Shrikhand, cursive; color: var(--pink); border-bottom: 2px dotted var(--pink); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
+.memory { position: relative; background: #fff; border: 1px solid var(--blush); padding: 10px; box-shadow: 4px 4px 0 var(--blush); transform: rotate(-1deg); overflow-wrap: anywhere; }
+.memory:nth-child(even) { transform: rotate(1.5deg); }
+.memory::before { content: ""; position: absolute; top: -8px; left: 35%; width: 30%; height: 16px; background: rgb(232 72 138 / .35); }
+.memory img, .blank { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.blank { display: grid; place-items: center; background: var(--blush); color: #fff; font-size: 60px; }
+.memory h3 { margin: 6px 0 0; }
+.memory { cursor: pointer; }
+#viewDialog { overflow-wrap: anywhere; }
+#viewDialog img { display: block; width: 100%; max-height: 60vh; object-fit: contain; }
+#viewDialog h2 { font: 26px Shrikhand, cursive; color: var(--pink); margin: 8px 0 0; }
+#viewDialog p { white-space: pre-wrap; }
+[hidden] { display: none !important; }
+dialog { width: min(420px, 92vw); border: 4px double var(--pink); color: var(--ink); }
+label { display: block; margin-bottom: 8px; font-weight: bold; }
+input, textarea { display: block; width: 100%; font: inherit; border: 1px solid var(--pink); padding: 5px; }
+footer { text-align: center; border-top: 1px solid var(--pink); margin-top: 16px; padding-top: 6px; }
+@media (max-width: 640px) { .layout { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .memory { transform: none !important; } }
+
+.deck { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-color: var(--pink) var(--blush); }
+.slide { flex: 0 0 100%; min-height: 440px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 16px; text-align: center; scroll-snap-align: start; overflow-wrap: anywhere; }
+.slide h3 { font: 28px/1.4 Shrikhand, cursive; color: var(--pink); margin: 10px 0 4px; }
+.slide.cover { background: var(--pink); color: #fff; }
+.cover h3 { color: #fff; font-size: 36px; }
+.slide ol { text-align: left; line-height: 2.4; }
+.photo { width: min(280px, 100%); aspect-ratio: 1; background: var(--blush) center / cover; border: 8px solid #fff; box-shadow: 0 0 0 1px var(--pink); }
+.collage { display: flex; justify-content: center; width: 100%; }
+.collage .photo { width: 33%; transform: rotate(-4deg); }
+.collage .photo:nth-child(even) { transform: rotate(4deg); }
+.arrows { display: flex; justify-content: space-between; padding: 6px; }
+.player { display: flex; align-items: center; gap: 12px; margin: 8px; padding: 10px; background: var(--blush); border: 2px solid var(--pink); }
+.disc { flex: 0 0 64px; height: 64px; background: var(--pink) center / cover; border: 2px solid var(--pink); }
+.track { flex: 1; min-width: 0; line-height: 1.4; }
+.track b, .track span { display: block; }
+.track input { border: 0; padding: 0; accent-color: var(--pink); }
+.time { font-size: 10px; }
+.player .play { flex: 0 0 44px; height: 44px; padding: 0; background: var(--pink); color: #fff; }
+#gate { text-align: center; padding: 20px; background: #fff; }
+#gate h2 { font: 30px Shrikhand, cursive; color: var(--pink); margin: 0; }
+#gate::backdrop { background: rgb(232 72 138 / .35); backdrop-filter: blur(8px); }
+.letters { padding: 6px 10px; }
+.letters details { border: 1px dashed var(--pink); margin-bottom: 6px; padding: 6px; }
+.letters summary { cursor: pointer; font-weight: bold; color: var(--pink); }
+#sending { text-align: center; font-weight: bold; }
+.route { position: relative; height: 70px; }
+.envelope { position: absolute; top: 20px; left: 0; width: 48px; height: 32px; border: 2px solid var(--pink); background: linear-gradient(to bottom right, transparent 48%, var(--pink) 50%, transparent 53%) left / 50% 60% no-repeat, linear-gradient(to bottom left, transparent 48%, var(--pink) 50%, transparent 53%) right / 50% 60% no-repeat var(--blush); animation: fly 2.2s steps(14) forwards; }
+.mailbox { position: absolute; right: 0; top: 8px; font-size: 40px; color: var(--pink); }
+.progress { border: 2px solid var(--pink); padding: 2px; }
+.progress span { display: block; height: 12px; background: repeating-linear-gradient(90deg, var(--pink) 0 8px, #fff 8px 11px); animation: load 2.2s steps(12) forwards; }
+@keyframes fly { 50% { transform: translateY(-16px) rotate(-10deg); } 100% { left: calc(100% - 48px); opacity: 0; } }
+@keyframes load { from { width: 0; } to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .envelope, .progress span { animation: none; } }
